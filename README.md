@@ -1,8 +1,8 @@
 # AppF1
-Descripción corta de qué hace.
+App de formula 1, Panel de control de la competencia Actual, puntos, Victorias, pilotos, próxima carrera
 
 ## Requisitos
-Node x, PostgreSQL x, Android Studio
+Node js, PostgreSQL, Android Studio
 
 ## Backend
 1. cd backend && npm install
