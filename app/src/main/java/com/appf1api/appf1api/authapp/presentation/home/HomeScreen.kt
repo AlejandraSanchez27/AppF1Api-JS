@@ -117,8 +117,8 @@ fun HomeScreen(
 
                                 Spacer(modifier = Modifier.height(8.dp))
 
-                                uiState.nextRace?.let { race ->
-
+                                if (uiState.nextRace != null) {
+                                    val race = uiState.nextRace!!
                                     Text(
                                         text = race.raceName,
                                         color = Color.White,
@@ -139,7 +139,9 @@ fun HomeScreen(
                                         text = race.date,
                                         color = Color.LightGray
                                     )
-                                }
+                                } else { Text("No hay más carreras programadas en la temporada actual.\n" +
+                                        "Vuelve cuando comience la próxima temporada.",
+                                    color = Color.White) }
                             }
                         }
                         Spacer(modifier = Modifier.height(12.dp))
