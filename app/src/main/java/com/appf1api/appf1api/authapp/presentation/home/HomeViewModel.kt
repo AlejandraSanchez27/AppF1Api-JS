@@ -90,15 +90,23 @@ class HomeViewModel(private val repository: AuthRepository) : ViewModel() {
             try {
                 val response =
                     F1RetrofitClient.api.getNextRace()
-                val race =
+                val races =
                     response.MRData
                         .RaceTable
-                        .Races[0]
+                        .Races
+                if (races.isNotEmpty()) {
+                    val race = races[0]
                         .toDomain()
-                _uiState.update {
-                    it.copy(nextRace = race)
+
+                    _uiState.update {
+                        it.copy(nextRace = race)
+                    }
+                } else {
+                    Log.d(
+                        "F1_RACE",
+                        "No hay próximas carreras disponibles"
+                    )
                 }
-                Log.d("F1_RACE", race.raceName)
             } catch (e: Exception) {
                 Log.e(
                     "F1_RACE",
